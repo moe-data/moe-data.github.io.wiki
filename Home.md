@@ -9,25 +9,32 @@ Here shows how to convert data from poi to the parsed json in moe-data
 
 1. download the .gz files
 2. convert gz to SQL.(tool: mongodb)
-3. run SQL query:<br>(tool: SQL)
-`UPDATE d2 set itemId=-1 WHERE successful="false";
+3. run SQL query:(tool: SQL)
+```sql
+UPDATE d2 set itemId=-1 WHERE successful="false";
 UPDATE d2 set itemId=-1 WHERE itemId=0;
-DELETE FROM d2 WHERE secretary=0;`
+DELETE FROM d2 WHERE secretary=0;
+```
 4. run SQL query:<br>
-`SELECT * FROM(
+```sql
+SELECT * FROM(
 select ifnull(items,-2) i, ifnull(b.dtype,ifnull(secretary,-2)) s, ifnull(itemid,-2) o, ifnull(count(*),-2) n, ifnull(min(teitokuLv),-2) l 
 from d2 LEFT JOIN cstype b on secretary=b.id  group by items,itemid,b.dtype
 ORDER BY items,b.dtype,itemid)t
-WHERE s!=-2 and i!='[null,null,null,null]' and i!='' and i!='[]'`
+WHERE s!=-2 and i!='[null,null,null,null]' and i!='' and i!='[]'
+```
 5. export the query result in 4 to json format
 
 ***
 
 the json file is named like "d1.json" or "c1.json"
+
 where d for develop, c for construction.
+
 and the number indicates date:
 
-number |  | filename(in poi) | date |  | days | size
+Number | filename(in poi) | date | days | size
+--- | --- | --- | --- | ---
 1 | createitemrecords-5cf1c000.gz | 2019/6/1 |  | 188417481
 2 | createitemrecords-5d194d00.gz | 2019/7/6 | 35 | 13895626
 2 | createitemrecords-5d422b80.gz | 2019/8/1 | 26 | 11084170
