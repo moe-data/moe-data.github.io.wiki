@@ -2,7 +2,7 @@ Welcome to the moe-data.github.io wiki!
 
 
 ***
-
+Raw data is too large for putting on github pages
 
 Here shows how to convert data from poi to the parsed json in moe-data
 
