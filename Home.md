@@ -72,7 +72,8 @@ Number | filename(in poi) | date | days | size
 12 |  | 2021/3/1 | 28 | 
 13 |  | 2021/4/1 | 31 | 
 
-I seperated them according to the release date of items
+I seperated them according to the release date of items<br>
+(I didn't seperate it for ship construcitons since don't know the release date, here I need help)
 ```json
           "2020/11/13":[78,147],
           "2020/10/16":[194,242,249,250],
