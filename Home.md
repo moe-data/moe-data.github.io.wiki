@@ -8,29 +8,10 @@ Data source comes from https://github.com/poooi/poi-server/wiki
 Here shows how to convert data from poi to the parsed json in moe-data
 
 1. download the .gz files
-2. convert gz to SQL.(tool: mongodb)
-3. run SQL query:(tool: SQL)
-```sql
-UPDATE d2 set itemId=-1 WHERE successful="false";
-UPDATE d2 set itemId=-1 WHERE itemId=0;
-DELETE FROM d2 WHERE secretary=0;
-```
-4. run SQL query:<br>
-```sql
-SELECT * FROM(
-select ifnull(items,-2) i, ifnull(b.dtype,ifnull(secretary,-2)) s, ifnull(itemid,-2) o, ifnull(count(*),-2) n, ifnull(min(teitokuLv),-2) l 
-from d2 LEFT JOIN cstype b on secretary=b.id  group by items,itemid,b.dtype
-ORDER BY items,b.dtype,itemid)t
-WHERE s!=-2 and i!='[null,null,null,null]' and i!='' and i!='[]'
-```
-5. export the query result in 4 to json format
-
-***
-
+2. convert gz to SQL.(tool: mongodb)<br> 
+I have renamed the files<br>
 the json file is named like "d1.json" or "c1.json"
-
-where d for develop, c for construction.
-
+<br> where d for develop, c for construction.<br> 
 and the number indicates date:
 
 Number | filename(in poi) | date | days | size
@@ -56,3 +37,33 @@ Number | filename(in poi) | date | days | size
 11 |  | 2021/2/1 | 31 | 
 12 |  | 2021/3/1 | 28 | 
 13 |  | 2021/4/1 | 31 | 
+3. run SQL query:(tool: SQL)
+```sql
+UPDATE d2 set itemId=-1 WHERE successful="false";
+UPDATE d2 set itemId=-1 WHERE itemId=0;
+DELETE FROM d2 WHERE secretary=0;
+```
+4. run SQL query:<br>
+the table `cstype` is from https://github.com/moe-data/moe-data.github.io/blob/master/parsed/cstype.json
+
+for develop:
+```sql
+SELECT * FROM(
+select ifnull(items,-2) i, ifnull(b.dtype,ifnull(secretary,-2)) s, ifnull(itemid,-2) o, ifnull(count(*),-2) n, ifnull(min(teitokuLv),-2) l 
+from d2 LEFT JOIN cstype b on secretary=b.id  group by items,itemid,b.dtype
+ORDER BY items,b.dtype,itemid)t
+WHERE s!=-2 and i!='[null,null,null,null]' and i!='' and i!='[]'
+```
+for construction:
+```sql
+SELECT * FROM(
+select ifnull(items,-2) i, ifnull(secretary,-2) s, ifnull(shipid,-2) o, ifnull(count(*),-2) n, ifnull(min(teitokuLv),-2) l 
+from c10 group by items,secretary,shipid
+ORDER BY items,secretary,shipid) t
+WHERE s!=-2 and i!='[null,null,null,null]' and i!='' and i!='[]'
+```
+5. export the query result in 4 to json format
+
+***
+
+
