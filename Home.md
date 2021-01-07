@@ -1,0 +1,51 @@
+Welcome to the moe-data.github.io wiki!
+
+Data source comes from https://github.com/poooi/poi-server/wiki
+
+***
+
+
+Here shows how to convert data from poi to the parsed json in moe-data
+
+1. download the .gz files
+2. convert gz to SQL.(tool: mongodb)
+3. run SQL query:<br>(tool: SQL)
+`UPDATE d2 set itemId=-1 WHERE successful="false";
+UPDATE d2 set itemId=-1 WHERE itemId=0;
+DELETE FROM d2 WHERE secretary=0;`
+4. run SQL query:<br>
+`SELECT * FROM(
+select ifnull(items,-2) i, ifnull(b.dtype,ifnull(secretary,-2)) s, ifnull(itemid,-2) o, ifnull(count(*),-2) n, ifnull(min(teitokuLv),-2) l 
+from d2 LEFT JOIN cstype b on secretary=b.id  group by items,itemid,b.dtype
+ORDER BY items,b.dtype,itemid)t
+WHERE s!=-2 and i!='[null,null,null,null]' and i!='' and i!='[]'`
+5. export the query result in 4 to json format
+
+***
+
+the json file is named like "d1.json" or "c1.json"
+where d for develop, c for construction.
+and the number indicates date:
+
+number |  | filename(in poi) | date |  | days | size
+1 | createitemrecords-5cf1c000.gz | 2019/6/1 |  | 188417481
+2 | createitemrecords-5d194d00.gz | 2019/7/6 | 35 | 13895626
+2 | createitemrecords-5d422b80.gz | 2019/8/1 | 26 | 11084170
+2 | createitemrecords-5d929700.gz | 2019/10/15 | 75 | 9712275
+2 | createitemrecords-5dbb7580.gz | 2019/11/1 | 17 | 2986889
+2 | createitemrecords-5de30280.gz | 2019/12/1 | 30 | 4747394
+2 | createitemrecords-5e0be100.gz | 2020/1/1 | 31 | 3395150
+2 | createitemrecords-5e34bf80.gz | 2020/2/1 | 31 | 6903967
+2 | createitemrecords-5e5afb00.gz | 2020/3/1 | 29 | 8088439
+2 | createitemrecords-5e83d980.gz | 2020/4/1 | 31 | 7904881
+3 | createitemrecords-5eab6680.gz | 2020/5/1 | 30 | 7095492
+3 | createitemrecords-5ed44500.gz | 2020/6/1 | 31 | 6933353
+3 | createitemrecords-5efbd200.gz | 2020/7/1 | 30 | 6568448
+3 | createitemrecords-5f24b080.gz | 2020/8/1 | 31 | 7322584
+3 | createitemrecords-5f4d8f00.gz | 2020/9/1 | 31 | 7542877
+8 | createitemrecords-5f9dfa80.gz | 2020/11/3 | 63 | 
+9 | createitemrecords-5fc58780.gz    | 2020/12/3 | 30 | 
+10 | 5fee6600.gz | 2021/1/1 | 29 | 
+11 |  | 2021/2/1 | 31 | 
+12 |  | 2021/3/1 | 28 | 
+13 |  | 2021/4/1 | 31 | 
